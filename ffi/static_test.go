@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/ffi"
+	"github.com/dvoyni/goffi/ffi"
 )
 
 func TestStaticBuild_LoadLibraryReturnsErrStaticBuild(t *testing.T) {

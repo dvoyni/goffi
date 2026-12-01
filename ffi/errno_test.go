@@ -8,7 +8,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/types"
 )
 
 // TestCallFunctionCapturesErrno verifies that CallFunction captures a

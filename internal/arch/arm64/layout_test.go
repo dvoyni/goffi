@@ -8,7 +8,7 @@ package arm64
 import (
 	"testing"
 
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/types"
 )
 
 // The expected locations follow libffi's aarch64 ffi_call_int and

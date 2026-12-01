@@ -1,3 +1,3 @@
-module github.com/go-webgpu/goffi
+module github.com/dvoyni/goffi
 
 go 1.25

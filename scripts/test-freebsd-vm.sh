@@ -37,7 +37,7 @@ failed=""
 # that its //go:cgo_export_dynamic directives are accepted on FreeBSD.
 echo "=> go test CGO_ENABLED=0"
 CGO_ENABLED=0 go test -count=1 -v \
-	-gcflags=github.com/go-webgpu/goffi/internal/fakecgo=-std ./... ||
+	-gcflags=github.com/dvoyni/goffi/internal/fakecgo=-std ./... ||
 	failed="$failed CGO_ENABLED=0"
 
 echo "=> go test CGO_ENABLED=1"

@@ -95,7 +95,7 @@ jobs:
           GOARCH: ${{ matrix.goarch }}
           CGO_ENABLED: ${{ matrix.cgo }}
           # FreeBSD needs fakecgo compiled as std for //go:cgo_export_dynamic.
-          GOFLAGS: ${{ matrix.goos == 'freebsd' && '-gcflags=github.com/go-webgpu/goffi/internal/fakecgo=-std' || '' }}
+          GOFLAGS: ${{ matrix.goos == 'freebsd' && '-gcflags=github.com/dvoyni/goffi/internal/fakecgo=-std' || '' }}
         with:
           version: latest
           args: --config=.golangci.yml --timeout=5m
@@ -176,7 +176,7 @@ jobs:
           for fbsd_arch in amd64 arm64; do
             echo "Building freebsd/${fbsd_arch} (with -gcflags for fakecgo)..."
             if GOOS=freebsd GOARCH=${fbsd_arch} go build \
-              -gcflags="github.com/go-webgpu/goffi/internal/fakecgo=-std" \
+              -gcflags="github.com/dvoyni/goffi/internal/fakecgo=-std" \
               ./... 2>&1; then
               echo "  ✅ freebsd/${fbsd_arch}"
             else
@@ -224,10 +224,10 @@ jobs:
         run: |
           for arch in amd64 arm64; do
             GOOS=freebsd GOARCH=$arch go test -exec=/bin/true -count=1 \
-              -gcflags="github.com/go-webgpu/goffi/internal/fakecgo=-std" ./...
+              -gcflags="github.com/dvoyni/goffi/internal/fakecgo=-std" ./...
             bin="$RUNNER_TEMP/ffi-freebsd-$arch.test"
             GOOS=freebsd GOARCH=$arch go test -c -o "$bin" \
-              -gcflags="github.com/go-webgpu/goffi/internal/fakecgo=-std" ./ffi
+              -gcflags="github.com/dvoyni/goffi/internal/fakecgo=-std" ./ffi
             needed=$(readelf -d "$bin" | grep NEEDED)
             echo "freebsd/$arch:"
             echo "$needed"
@@ -804,7 +804,7 @@ jobs:
           import (
           	"fmt"
 
-          	"github.com/go-webgpu/goffi/ffi"
+          	"github.com/dvoyni/goffi/ffi"
           )
 
           func main() {
@@ -816,8 +816,8 @@ jobs:
           sed -i 's/^          //' /tmp/goffi-elf/main.go
           cd /tmp/goffi-elf
           go mod init goffielfprobe
-          go mod edit -replace=github.com/go-webgpu/goffi="${{ github.workspace }}"
-          go get github.com/go-webgpu/goffi@v0.0.0
+          go mod edit -replace=github.com/dvoyni/goffi="${{ github.workspace }}"
+          go get github.com/dvoyni/goffi@v0.0.0
           GOARCH=${{ matrix.arch }} go build -o default .
           GOARCH=${{ matrix.arch }} go build -tags goffi_static -o static .
 

@@ -3,7 +3,7 @@ package arch
 import (
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/types"
 )
 
 // FunctionCaller defines the contract for function execution.

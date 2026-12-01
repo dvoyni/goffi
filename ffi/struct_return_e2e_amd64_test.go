@@ -10,7 +10,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/types"
 )
 
 // TestStructReturn16B_TwoDoubles verifies that {double, double} is returned in XMM0:XMM1.

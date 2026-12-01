@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/types"
 )
 
 // TestHandleHFAReturn_Checkptr verifies that handleHFAReturn does not

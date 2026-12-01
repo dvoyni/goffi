@@ -11,8 +11,8 @@ import (
 	"runtime"
 	"unsafe"
 
-	gosyscall "github.com/go-webgpu/goffi/internal/syscall"
-	"github.com/go-webgpu/goffi/types"
+	gosyscall "github.com/dvoyni/goffi/internal/syscall"
+	"github.com/dvoyni/goffi/types"
 )
 
 // loadWord returns the n (1-8) bytes at p in the low bytes of a word. It reads

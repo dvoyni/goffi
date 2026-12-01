@@ -101,7 +101,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/types"
 )
 
 // PrepareCallInterface prepares a function call interface for calling a C function.

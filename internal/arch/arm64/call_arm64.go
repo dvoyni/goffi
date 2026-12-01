@@ -13,8 +13,8 @@ import (
 	"runtime"
 	"unsafe"
 
-	gosyscall "github.com/go-webgpu/goffi/internal/syscall"
-	"github.com/go-webgpu/goffi/types"
+	gosyscall "github.com/dvoyni/goffi/internal/syscall"
+	"github.com/dvoyni/goffi/types"
 )
 
 // maxStackArgs is the number of 8-byte stack words the call trampoline copies.

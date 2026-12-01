@@ -3,9 +3,9 @@ package ffi
 import (
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/internal/arch"
-	gosyscall "github.com/go-webgpu/goffi/internal/syscall"
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/internal/arch"
+	gosyscall "github.com/dvoyni/goffi/internal/syscall"
+	"github.com/dvoyni/goffi/types"
 )
 
 // executeFunction calls a function through the architecture-dependent mechanism,

@@ -18,7 +18,7 @@
 
 set -euo pipefail
 
-MODULE="github.com/go-webgpu/goffi"
+MODULE="github.com/dvoyni/goffi"
 SYMBOL="${MODULE}/ffi.callbackTrampoline"
 FAKECGO_STD="-gcflags=${MODULE}/internal/fakecgo=-std"
 
@@ -51,7 +51,7 @@ EOF
 cat >"${PROBE}/main.go" <<'EOF'
 package main
 
-import "github.com/go-webgpu/goffi/ffi"
+import "github.com/dvoyni/goffi/ffi"
 
 func main() {
 	// A live reference keeps the trampoline table in the binary. Without it,

@@ -5,8 +5,8 @@ package amd64
 import (
 	"unsafe"
 
-	"github.com/go-webgpu/goffi/internal/arch"
-	"github.com/go-webgpu/goffi/types"
+	"github.com/dvoyni/goffi/internal/arch"
+	"github.com/dvoyni/goffi/types"
 )
 
 type Implementation struct{}
