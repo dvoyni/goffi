@@ -9,8 +9,8 @@
 // compares the results with os.Getpid, and checks that goffi captures errno
 // (close(-1) must fail with EBADF).
 //
-// It is a separate module under testdata so that purego never becomes a
-// dependency of goffi. scripts/run-linktest.sh runs it in every link mode.
+// It is a separate module under testdata, so that its cgo package stays out
+// of goffi's builds. scripts/run-linktest.sh runs it in every link mode.
 package main
 
 import (

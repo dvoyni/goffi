@@ -1,4 +1,4 @@
-//go:build (linux || darwin || freebsd) && !cgo && !nofakecgo && !goffi_static
+//go:build (android || freebsd) && !cgo && !nofakecgo && !goffi_static
 
 package ffi
 
@@ -7,6 +7,9 @@ package ffi
 //
 // The fakecgo package injects runtime.iscgo=true and installs function pointers
 // (_cgo_init, _cgo_thread_start, etc.) that the Go runtime requires for cgocall.
+//
+// On Android and FreeBSD goffi brings its own fakecgo; on Linux and macOS it
+// uses purego's (fakecgo_purego.go), so the two libraries link together.
 //
 // Build tag "nofakecgo" disables this import for projects that already provide
 // these symbols through another package (e.g., purego's internal/fakecgo).

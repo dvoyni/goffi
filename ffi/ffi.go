@@ -87,11 +87,12 @@
 // library's own shared state (Registry, TypeDescriptors) is initialized once at startup and
 // accessed read-only thereafter.
 //
-// # Zero Dependencies
+// # Dependencies
 //
-// This package has zero external module dependencies. With CGO_ENABLED=0 the cgo
-// runtime comes from goffi's own internal/fakecgo (Unix). All FFI logic is
-// implemented in pure Go and assembly.
+// With CGO_ENABLED=0 the cgo runtime comes from purego's fakecgo on Linux and macOS,
+// so that goffi and purego link into one program, and from goffi's own
+// internal/fakecgo on Android and FreeBSD; purego is goffi's only module dependency.
+// All FFI logic is implemented in pure Go and assembly.
 package ffi
 
 import (
