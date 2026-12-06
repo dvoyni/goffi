@@ -74,7 +74,7 @@ CGO_ENABLED=0 go build -gcflags=github.com/go-webgpu/goffi/internal/fakecgo=-std
 
 > **Known issue — Linux and FreeBSD, `CGO_ENABLED=1`:** a binary that contains goffi **and other cgo code** (any package with `import "C"`, including purego), or that is linked with `-linkmode=external`, `-buildmode=c-shared` or `c-archive`, currently fails to link with `unhandled relocation … (SDYNIMPORT …)` ([#72](https://github.com/go-webgpu/goffi/issues/72); the fix is discussed in [#104](https://github.com/go-webgpu/goffi/issues/104)). macOS and Windows are not affected. Workarounds are listed under [Known Limitations](#known-limitations).
 
-> **How?** goffi uses Go's `cgo_import_dynamic` for dynamic library loading. Under `CGO_ENABLED=0` the cgo runtime is supplied by `internal/fakecgo`; under `CGO_ENABLED=1` the standard `runtime/cgo` is linked in. Both modes share the same FFI fast path and ABIs.
+> **How?** goffi uses Go's `cgo_import_dynamic` for dynamic library loading. Under `CGO_ENABLED=0` the cgo runtime is supplied by purego's `internal/fakecgo` on Linux and macOS and by goffi's own `internal/fakecgo` on Android and FreeBSD; under `CGO_ENABLED=1` the standard `runtime/cgo` is linked in. Both modes share the same FFI fast path and ABIs.
 
 ### Linking modes (Linux)
 
@@ -429,8 +429,8 @@ if err != nil {
 
 **No bitfields** in struct types.
 
-**Unix: duplicate symbol conflict with purego** ([#22](https://github.com/go-webgpu/goffi/issues/22))
-- When using goffi and purego in the same binary with `CGO_ENABLED=0`, the linker reports `duplicated definition of symbol _cgo_init`. Both libraries include `internal/fakecgo` which defines identical runtime symbols.
+**FreeBSD and Android: duplicate symbol conflict with purego** ([#22](https://github.com/go-webgpu/goffi/issues/22))
+- On Linux and macOS goffi runs on purego's fakecgo, so goffi and purego link together with `CGO_ENABLED=0` and no tag. On FreeBSD and Android goffi keeps its own `internal/fakecgo`, and a binary with both libraries fails to link with `duplicated definition of symbol _cgo_init`: each library defines the same runtime symbols.
 - **Workaround A:** Build with `-tags nofakecgo` to disable goffi's fakecgo, relying on purego's copy:
   ```bash
   CGO_ENABLED=0 go build -tags nofakecgo ./...
