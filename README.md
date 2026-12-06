@@ -436,7 +436,7 @@ if err != nil {
   CGO_ENABLED=0 go build -tags nofakecgo ./...
   # FreeBSD: also -gcflags=github.com/ebitengine/purego/internal/fakecgo=-std
   ```
-- **Workaround B (macOS and Linux):** Build with `CGO_ENABLED=1`. In cgo mode the real `runtime/cgo` supplies the symbols and both libraries' `fakecgo` packages are gated out by `//go:build !cgo`. On FreeBSD this currently fails to link ([#72](https://github.com/go-webgpu/goffi/issues/72), see above).
+- **Workaround B:** Build with `CGO_ENABLED=1`. In cgo mode the real `runtime/cgo` supplies the symbols and both libraries' `fakecgo` packages are gated out by `//go:build !cgo`. On FreeBSD this currently fails to link ([#72](https://github.com/go-webgpu/goffi/issues/72), see above).
 - **Workaround C (Recommended for complete integration):** Use [pureffi](https://github.com/unxed/pureffi).
   `pureffi` is a 1:1, drop-in API-compatible wrapper over `goffi` that acts as a transparent replacement for `purego` via Go's `replace` directive. It completely eliminates the need for compilation tags, resolves the duplicate symbol conflict, and natively fixes Apple Silicon variadic ABI stack-packing.
 
