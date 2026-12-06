@@ -6,7 +6,7 @@
 
 ## Overview
 
-**goffi** is a zero-dependency Foreign Function Interface (FFI) for Go. It calls C library functions without CGO by using:
+**goffi** is a Foreign Function Interface (FFI) for Go with no C dependencies; its one Go module dependency, purego, supplies the cgo runtime for `CGO_ENABLED=0` on Linux and macOS. It calls C library functions without CGO by using:
 
 - **Hand-written assembly** for System V AMD64 and AAPCS64; on Windows amd64 the Go runtime's `syscall.SyscallN` builds the Win64 frame
 - **`runtime.cgocall`** for GC-safe Go→C stack switching
@@ -476,7 +476,7 @@ go run github.com/go-webgpu/goffi/cmd/variadic-test
 | `internal/syscall/syscall_unix_amd64.s` | System V AMD64 assembly (call + errno capture) |
 | `internal/syscall/syscall_arm64.s` | ARM64 assembly (Linux, macOS, Windows, FreeBSD) |
 | `internal/dl/` | `dlopen` / `dlsym` / `dlerror` bindings (Unix) |
-| `internal/fakecgo/` | cgo runtime for `CGO_ENABLED=0` (Unix) |
+| `internal/fakecgo/` | cgo runtime for `CGO_ENABLED=0` (Android, FreeBSD; purego's on Linux and macOS) |
 | `ffi/callback_amd64.s`, `ffi/callback_arm64.s` | Callback trampolines and dispatchers |
 
 ---

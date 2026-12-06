@@ -501,8 +501,8 @@ jobs:
 
   # goffi in one program with other code that calls C (#72): purego and an
   # ordinary cgo package, in every link mode (scripts/run-linktest.sh).
-  # testdata/linktest is its own module, so purego never enters goffi's
-  # go.mod. Windows has no dynamic-import stubs and is not affected.
+  # testdata/linktest is its own module, for its cgo package and C library.
+  # Windows has no dynamic-import stubs and is not affected.
   link-compat:
     name: Link compat - ${{ matrix.os }} - Go ${{ matrix.go }}
     runs-on: ${{ matrix.os }}

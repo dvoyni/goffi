@@ -14,6 +14,8 @@
 #   CGO_ENABLED=1, -linkmode=external  explicit external linking
 #   CGO_ENABLED=1, -buildmode=c-shared and c-archive (link only; both modes
 #                                      always link externally)
+#   CGO_ENABLED=0, default (Linux and  goffi runs on purego's fakecgo, so the
+#     macOS)                           two link together without a tag (#22)
 #   CGO_ENABLED=0, -tags nofakecgo     the documented workaround for goffi +
 #                                      purego without cgo (#22)
 #
@@ -55,6 +57,10 @@ step "cgo=1 default link" env CGO_ENABLED=1 go run .
 step "cgo=1 -linkmode=external" env CGO_ENABLED=1 go run -ldflags=-linkmode=external .
 step "cgo=1 -buildmode=c-shared" env CGO_ENABLED=1 go build -buildmode=c-shared -o "$out/liblinktest.so" ./clib
 step "cgo=1 -buildmode=c-archive" env CGO_ENABLED=1 go build -buildmode=c-archive -o "$out/liblinktest.a" ./clib
+# On FreeBSD goffi keeps its own fakecgo, which clashes with purego's.
+if [ "$(go env GOOS)" != freebsd ]; then
+	step "cgo=0 default (#22)" env CGO_ENABLED=0 go run .
+fi
 step "cgo=0 -tags nofakecgo (#22)" env CGO_ENABLED=0 go run -tags nofakecgo $nocgo_gcflags .
 
 if [ -n "$failed" ]; then

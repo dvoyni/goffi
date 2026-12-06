@@ -1,4 +1,4 @@
-//go:build (linux || darwin || freebsd) && !cgo && !nofakecgo && !goffi_static
+//go:build (android || freebsd) && !cgo && !nofakecgo && !goffi_static
 
 package ffi
 
@@ -8,13 +8,10 @@ package ffi
 // The fakecgo package injects runtime.iscgo=true and installs function pointers
 // (_cgo_init, _cgo_thread_start, etc.) that the Go runtime requires for cgocall.
 //
-// Build tag "nofakecgo" disables this import for projects that already provide
-// these symbols through another package (e.g., purego's internal/fakecgo).
-// Without this tag, linking both goffi and purego with CGO_ENABLED=0 causes:
-//   link: duplicated definition of symbol _cgo_init
-//
-// Usage:
-//   go build -tags nofakecgo ./...   # when purego is also in the dependency tree
+// Android and FreeBSD keep goffi's own fakecgo; Linux and macOS use purego's
+// (fakecgo_purego.go). Here a program that also links purego needs build tag
+// "nofakecgo", which leaves these symbols to purego's internal/fakecgo:
+//   go build -tags nofakecgo ./...
 
 import (
 	_ "github.com/dvoyni/goffi/internal/fakecgo"
